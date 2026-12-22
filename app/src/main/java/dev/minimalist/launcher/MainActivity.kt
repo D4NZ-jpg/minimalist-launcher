@@ -364,7 +364,12 @@ private fun Modifier.emptySpaceGestures(a: LauncherActions): Modifier = pointerI
 private fun Home(s: LauncherState, a: LauncherActions, expanded: SnapshotStateList<String>, onAppMenu: (AppEntry) -> Unit, onFolderMenu: (String) -> Unit) {
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(top = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(s.time, color = Color.White, fontSize = sz(40))
+            val clockAction = s.gestures[Gesture.TapClock]?.action ?: GestureAction.None
+            Text(
+                s.time, color = Color.White, fontSize = sz(40),
+                modifier = if (clockAction == GestureAction.None) Modifier
+                    else Modifier.clickable { a.runGesture(Gesture.TapClock) }
+            )
             Text(s.date, color = Dim, fontSize = 14.sp)
             Spacer(Modifier.height(6.dp))
             BatteryIcon(s.battery, s.charging)
@@ -559,7 +564,7 @@ private fun SettingsScreen(s: LauncherState, a: LauncherActions) {
 private enum class SettingsPage(val label: String, val summary: String) {
     Display("Display", "Clock and text size"),
     Apps("Apps and folders", "Folders and hidden apps"),
-    Gestures("Gestures", "Swipes, double tap and long press"),
+    Gestures("Gestures", "Swipes, taps and long press"),
     Permissions("Permissions", "Usage, Do Not Disturb and Accessibility"),
 }
 

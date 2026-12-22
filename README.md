@@ -29,7 +29,7 @@ Minimalist Launcher replaces the stock home screen with plain text on a near-bla
 - **Folders:** an app can be in several folders. One folder is open at a time. An app in a folder leaves the main list unless you change this in Settings.
 - **Reorder:** long-press a home row and drag it.
 - **Rename and hide:** give an app your own name. Search also matches the original name.
-- **Gestures:** assign an action to each swipe, to double tap, and to long press.
+- **Gestures:** assign actions to swipes, double taps, long presses, and taps on the clock.
 - **Settings:** text size, and a 12-hour or 24-hour clock.
 
 Long-press an app to add it to or remove it from the home screen, the dock, or a folder. The same menu renames, hides, and uninstalls the app. Long-press a folder to pin it to the home screen, add apps, or delete it.
@@ -59,7 +59,9 @@ Settings → Gestures sets the action for each gesture on the home screen. One s
 | --- | --- |
 | Swipe down | Open notifications |
 | Long press on empty space | Open launcher settings |
-| Double tap, and the two free swipe directions | Do nothing |
+| Tap clock, double tap, and the two free swipe directions | Do nothing |
+
+To open your clock app when you tap the time, go to **Settings → Gestures → Tap clock → Open an app** and choose **Clock**.
 
 Available actions: open notifications, open quick settings, search apps, lock the screen, toggle the flashlight, toggle Do Not Disturb, open launcher settings, or open an app you choose.
 

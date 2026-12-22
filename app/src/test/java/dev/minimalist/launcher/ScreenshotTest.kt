@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performTextReplacement
@@ -206,6 +207,37 @@ class ScreenshotTest {
         rule.mainClock.advanceTimeBy(300)
         rule.onNodeWithText("Camera").performClick()
         assertEquals(Gesture.SwipeLeft to GestureBinding(GestureAction.LaunchApp, app("Camera").key), set)
+    }
+
+    @Test fun tappingClockRunsTheAppChosenInGestures() {
+        var state by mutableStateOf(base.copy(showSettings = true, allApps = all))
+        val ran = mutableListOf<Gesture>()
+        val actions = LauncherActions(
+            setGesture = { g, b -> state = state.copy(gestures = state.gestures + (g to b)) },
+            runGesture = { ran += it }
+        )
+        rule.setContent { MaterialTheme(colorScheme = darkColorScheme()) { LauncherContent(state, actions) } }
+        rule.mainClock.advanceTimeBy(600)
+        rule.onNodeWithText("Gestures").performClick()
+        rule.onNodeWithText("Tap clock").performClick()
+        rule.mainClock.advanceTimeBy(600)
+        rule.onNodeWithText("Open an app").performClick()
+        rule.mainClock.advanceTimeBy(300)
+        rule.onNodeWithText("Clock").performClick()
+        assertEquals(GestureBinding(GestureAction.LaunchApp, app("Clock").key), state.gestures[Gesture.TapClock])
+
+        state = state.copy(showSettings = false)
+        rule.mainClock.advanceTimeBy(600)
+        rule.onNodeWithText(base.time).performTouchInput { click() }
+        assertEquals(listOf(Gesture.TapClock), ran)
+    }
+
+    @Test fun unassignedClockKeepsEmptySpaceGestures() {
+        val ran = gestureSetup()
+        rule.onNodeWithText(base.time).performTouchInput { click() }
+        rule.mainClock.advanceTimeBy(600)
+        rule.onNodeWithText(base.time).performTouchInput { longClick() }
+        assertEquals(listOf(Gesture.LongPress), ran)
     }
 
     @Test fun gestureSettingsScreenshot() = foldShot("gestures_settings", base.copy(showSettings = true, accessibilityOn = false,

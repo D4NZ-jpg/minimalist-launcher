@@ -4,6 +4,7 @@ package dev.minimalist.launcher
 enum class Gesture(val label: String) {
     SwipeUp("Swipe up"), SwipeDown("Swipe down"), SwipeLeft("Swipe left"), SwipeRight("Swipe right"),
     DoubleTap("Double tap"), LongPress("Long press on empty space"),
+    TapClock("Tap clock"),
 }
 
 /** What a gesture can do. [AppList] is only ever bound to the swipe that opens the app list. */
